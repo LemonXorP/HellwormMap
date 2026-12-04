@@ -17,6 +17,7 @@ namespace HellwormMap
         [DllImport("user32.dll")] private static extern IntPtr GetActiveWindow();
         [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr hwnd, uint command);
         [DllImport("user32.dll")] private static extern int GetWindowLong(IntPtr hwnd, int index);
+        [DllImport("user32.dll")] private static extern bool GetWindowDisplayAffinity(IntPtr hwnd, out uint affinity);
         [DllImport("user32.dll")] private static extern IntPtr SendMessage(IntPtr hwnd, int msg, IntPtr w, IntPtr l);
         [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         private static extern IntPtr CreateDesktop(string name, IntPtr device, IntPtr devmode, int flags, uint access, IntPtr security);
@@ -150,6 +151,9 @@ namespace HellwormMap
                        StartPosition = FormStartPosition.Manual, Bounds = box }) {
                 var previousFocus = GetForegroundWindow();
                 Check(layer.PaintSites(box, new[] { site }, fit, tide) == 1 && layer.Visible && layer.Bounds == box, "Native overlay placement");
+                uint affinity;
+                if (GetWindowDisplayAffinity(layer.Handle, out affinity))
+                    Check(affinity == 0, "Visible marker window was excluded from desktop capture");
                 Check(GetForegroundWindow() == previousFocus, "Overlay took focus");
                 int styles = GetWindowLong(layer.Handle, -20);
                 Check((styles & 0x08080020) == 0x08080020, "Missing passive window styles");
@@ -176,6 +180,58 @@ namespace HellwormMap
             for (var w = GetWindow(lower, previousInZOrder); w != IntPtr.Zero; w = GetWindow(w, previousInZOrder))
                 if (w == upper) return true;
             return false;
+        }
+        private static int LargestColorDifference(Bitmap a, Bitmap b)
+        {
+            int largest = 0;
+            for (int y = 0; y < a.Height; y++) for (int x = 0; x < a.Width; x++) {
+                var p = a.GetPixel(x, y); var q = b.GetPixel(x, y);
+                largest = Math.Max(largest, Math.Max(Math.Abs(p.R - q.R),
+                    Math.Max(Math.Abs(p.G - q.G), Math.Abs(p.B - q.B))));
+            }
+            return largest;
+        }
+        private static void CheckMarkerCapture()
+        {
+            var size = new Size(140, 96); var screen = new Rectangle(400, 50, size.Width, size.Height);
+            var sites = new[] { new PointF(76, 38), new PointF(81, 41), new PointF(1, 63) };
+            var identity = MapTransform.FromCenter(size.Width / 2, size.Height / 2, size.Width, size);
+            var tide = new HelltideMask(Enumerable.Repeat((byte)1, 80 * 60).ToArray(), 80, 60);
+            using (var layer = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppPArgb))
+            using (var opacity = new ImageAttributes()) {
+                using (var g = Graphics.FromImage(layer))
+                    Check(Overlay.DrawSites(g, size, sites, identity, tide) == sites.Length, "Missing test rings");
+                var ink = new MarkerInk(); ink.Remember(layer, screen);
+                var blend = new ColorMatrix(); blend.Matrix33 = MarkerInk.DisplayOpacity / 255f;
+                opacity.SetColorMatrix(blend);
+                foreach (int dx in new[] { 0, 11 }) using (var terrain = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppRgb)) {
+                    using (var g = Graphics.FromImage(terrain)) {
+                        g.Clear(Color.FromArgb(102, 40, 25));
+                        // Move a bright shoreline beneath two overlapping rings.
+                        g.FillEllipse(Brushes.Wheat, 18 + dx, 10, 64, 72);
+                        g.FillRectangle(Brushes.DarkGoldenrod, 0, 55, 9, 30);
+                    }
+                    var frame = new Rectangle(Point.Empty, size);
+                    using (var captured = terrain.Clone(frame, terrain.PixelFormat)) {
+                        ink.RemoveFrom(captured, screen);
+                        Check(LargestColorDifference(terrain, captured) == 0, "A clean capture was altered");
+                        using (var g = Graphics.FromImage(captured))
+                            g.DrawImage(layer, frame, 0, 0, size.Width, size.Height, GraphicsUnit.Pixel, opacity);
+                        var elsewhere = screen; elsewhere.Offset(0, 12);
+                        ink.RemoveFrom(captured, elsewhere);
+                        Check(LargestColorDifference(terrain, captured) > 65, "Shown marker was lost from the desktop image");
+                        ink.RemoveFrom(captured, screen);
+                        var expected = new MapFrame(terrain); var recovered = new MapFrame(captured);
+                        // Different compositors round 8-bit alpha differently. Check
+                        // the actual grayscale input to the terrain matcher.
+                        for (int i = 0; i < expected.Gray.Length; i++)
+                            Check(Math.Abs(expected.Gray[i] - recovered.Gray[i]) <= 13, "Old ring contaminated the terrain texture");
+                        foreach (var site in sites)
+                            Check(expected.Tide.Contains(site, size) == recovered.Tide.Contains(site, size),
+                                "Old ring changed the Helltide mask at a candidate");
+                    }
+                }
+            }
         }
         private static void CheckBoundary()
         {
@@ -451,6 +507,7 @@ namespace HellwormMap
                     CheckMotion(src, new Size(212, 170)); CheckMotion(src, new Size(345, 277));
                 }
                 CheckOverlay(CheckProjection());
+                CheckMarkerCapture();
                 CheckBoundary();
                 CheckBroadRoad();
                 CheckCroppedRoad();

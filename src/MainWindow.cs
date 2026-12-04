@@ -297,7 +297,7 @@ namespace HellwormMap
                     layer.Hide(); automatic.Reset(); tracker = null; sampleWindow = hwnd;
                 }
                 Rectangle rect = prefs.Crop; rect.Offset(client.Location);
-                using (var frame = Desktop.Capture(rect)) {
+                using (var frame = layer.CaptureTerrain(rect)) {
                     IntPtr after; Rectangle bounds;
                     if (!Desktop.ForegroundGame(out after, out bounds) || after != hwnd || bounds != client) {
                         HideOnFocusLoss(); return;
@@ -381,7 +381,7 @@ namespace HellwormMap
                 BeginAutomatic(hwnd); SavePreferences(); return;
             }
             var rect = prefs.Crop; rect.Offset(client.Location);
-            UseSnapshot(Desktop.Capture(rect), hwnd);
+            UseSnapshot(layer.CaptureTerrain(rect), hwnd);
             RememberAutomatic(false);
             RestorePanel(); SavePreferences();
         }

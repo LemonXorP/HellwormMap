@@ -22,7 +22,6 @@ namespace HellwormMap
         [DllImport("user32.dll")] private static extern bool IsIconic(IntPtr hwnd);
         [DllImport("user32.dll")] internal static extern bool RegisterHotKey(IntPtr hwnd, int id, uint mod, uint vk);
         [DllImport("user32.dll")] internal static extern bool UnregisterHotKey(IntPtr hwnd, int id);
-        [DllImport("user32.dll")] internal static extern bool SetWindowDisplayAffinity(IntPtr hwnd, uint affinity);
         [DllImport("user32.dll", SetLastError = true)]
         private static extern bool SetWindowPos(IntPtr hwnd, IntPtr insertAfter, int x, int y, int width, int height, uint flags);
         [DllImport("user32.dll")] private static extern IntPtr GetDC(IntPtr hwnd);
@@ -85,7 +84,7 @@ namespace HellwormMap
                 bitmap = image.GetHbitmap(Color.FromArgb(0));
                 original = SelectObject(memory, bitmap);
                 var size = image.Size; var origin = Point.Empty;
-                var blend = new Blend { Alpha = 255, Format = 1 };
+                var blend = new Blend { Alpha = MarkerInk.DisplayOpacity, Format = 1 };
                 if (!UpdateLayeredWindow(hwnd, screen, ref destination, ref size, memory, ref origin, 0, ref blend, 2))
                     throw new Win32Exception(Marshal.GetLastWin32Error());
             } finally {
@@ -98,6 +97,8 @@ namespace HellwormMap
 
     internal sealed class Overlay : Form
     {
+        private readonly MarkerInk ink = new MarkerInk();
+
         public Overlay()
         {
             AutoScaleMode = AutoScaleMode.None;
@@ -112,10 +113,13 @@ namespace HellwormMap
                 return cp;
             }
         }
-        protected override void OnHandleCreated(EventArgs e)
+        public Bitmap CaptureTerrain(Rectangle screen)
         {
-            base.OnHandleCreated(e);
-            Desktop.SetWindowDisplayAffinity(Handle, 0x11); // Keep our own drawings out of desktop capture.
+            var frame = Desktop.Capture(screen);
+            try {
+                if (Visible) ink.RemoveFrom(frame, screen);
+                return frame;
+            } catch { frame.Dispose(); throw; }
         }
         protected override void WndProc(ref Message m)
         {
@@ -147,11 +151,12 @@ namespace HellwormMap
         public int PaintSites(Rectangle screen, PointF[] sites, MapTransform transform, HelltideMask tide)
         {
             if (!tide.Any) { Hide(); return 0; }
-            using (var bitmap = new Bitmap(screen.Width, screen.Height, PixelFormat.Format32bppPArgb))
-            using (var g = Graphics.FromImage(bitmap)) {
-                int count = DrawSites(g, bitmap.Size, sites, transform, tide);
+            using (var bitmap = new Bitmap(screen.Width, screen.Height, PixelFormat.Format32bppPArgb)) {
+                int count;
+                using (var g = Graphics.FromImage(bitmap)) count = DrawSites(g, bitmap.Size, sites, transform, tide);
                 if (count == 0) { Hide(); return 0; }
                 Desktop.Present(Handle, screen.Location, bitmap);
+                ink.Remember(bitmap, screen);
                 if (!Visible) Show();
                 // A topmost game or popup can move ahead of an already visible layered window.
                 Desktop.RaiseOverlay(Handle);

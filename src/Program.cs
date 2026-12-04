@@ -6,7 +6,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("地狱蠕虫地图")]
 [assembly: AssemblyDescription("暗黑破坏神 IV 地狱狂潮小地图伏击提示")]
-[assembly: AssemblyVersion("1.2.2.0")]
+[assembly: AssemblyVersion("1.2.3.0")]
 
 namespace HellwormMap
 {

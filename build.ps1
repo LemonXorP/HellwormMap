@@ -8,9 +8,9 @@ $options = @('/nologo', '/optimize+', '/codepage:65001', '/warnaserror+',
     ('/win32manifest:' + (Join-Path $srcDir 'app.manifest')))
 if ($Test) {
     $binary = Join-Path ([IO.Path]::GetTempPath()) ("HellwormMap-tests-" + [guid]::NewGuid() + ".exe")
-    $suite = Join-Path $PSScriptRoot 'tests\Checks.cs'
+    $suite = @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'tests') -Filter '*.cs' | ForEach-Object FullName)
     try {
-        & $compiler @options /target:exe /main:HellwormMap.Checks "/out:$binary" @sources $suite
+        & $compiler @options /target:exe /main:HellwormMap.Checks "/out:$binary" @sources @suite
         if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed.' }
         & $binary (Join-Path $PSScriptRoot 'maps')
         if ($LASTEXITCODE -ne 0) { throw 'Checks failed.' }

@@ -17,6 +17,21 @@ namespace HellwormMap
         public MapTransform? WorldToMap;
         public override string ToString() { return Name; }
 
+        public PointF MapPoint(PointF world)
+        {
+            return WorldToMap.Value.Project(new PointF(world.Y - world.X, world.Y + world.X));
+        }
+        public PointF WorldPoint(PointF map)
+        {
+            var plane = WorldToMap.Value.Inverse().Project(map);
+            return new PointF((plane.Y - plane.X) / 2, (plane.Y + plane.X) / 2);
+        }
+        public MapTransform Minimap(PointF world, double planeWidth, Size viewport)
+        {
+            return WorldToMap.Value.Inverse().Then(MapTransform.FromCenter(
+                world.Y - world.X, world.Y + world.X, planeWidth, viewport));
+        }
+
         public static AtlasRegion[] Load(string folder)
         {
             var doc = XDocument.Load(Path.Combine(folder, "atlas.xml"));

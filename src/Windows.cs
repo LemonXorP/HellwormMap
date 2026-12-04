@@ -122,20 +122,22 @@ namespace HellwormMap
             if (m.Msg == 0x84) { m.Result = new IntPtr(-1); return; }
             base.WndProc(ref m);
         }
-        internal static int DrawSites(Graphics g, Size size, PointF[] sites, MapTransform transform, HelltideMask tide)
+        internal static int DrawSites(Graphics g, Size size, PointF[] sites, MapTransform transform, HelltideMask tide, bool estimated = false)
         {
-            if (!tide.Any) return 0;
+            if (tide != null && !tide.Any) return 0;
             float r = Math.Max(6, Math.Min(18, Math.Min(size.Width, size.Height) * .043f));
             var previous = g.Save();
-            tide.Clip(g, size);
+            if (tide != null) tide.Clip(g, size);
             g.SmoothingMode = SmoothingMode.AntiAlias;
             int count = 0;
             using (var tint = new SolidBrush(Color.FromArgb(38, 255, 184, 68)))
             using (var border = new Pen(Color.FromArgb(210, 40, 24, 14), 3.5f))
             using (var amber = new Pen(Color.FromArgb(245, 255, 202, 104), 1.8f)) {
+                if (estimated) { border.DashStyle = DashStyle.Dash; amber.DashStyle = DashStyle.Dash; }
                 foreach (var site in sites) {
                     var p = transform.Project(site);
-                    if (!tide.Contains(p, size)) continue;
+                    if (p.X < 0 || p.Y < 0 || p.X >= size.Width || p.Y >= size.Height ||
+                        (tide != null && !tide.Contains(p, size))) continue;
                     var circle = new RectangleF(p.X - r, p.Y - r, r * 2, r * 2);
                     g.FillEllipse(tint, circle); g.DrawEllipse(border, circle); g.DrawEllipse(amber, circle);
                     count++;
@@ -144,12 +146,12 @@ namespace HellwormMap
             g.Restore(previous);
             return count;
         }
-        public int PaintSites(Rectangle screen, PointF[] sites, MapTransform transform, HelltideMask tide)
+        public int PaintSites(Rectangle screen, PointF[] sites, MapTransform transform, HelltideMask tide, bool estimated = false)
         {
-            if (!tide.Any) { Hide(); return 0; }
+            if (tide != null && !tide.Any) { Hide(); return 0; }
             using (var bitmap = new Bitmap(screen.Width, screen.Height, PixelFormat.Format32bppPArgb))
             using (var g = Graphics.FromImage(bitmap)) {
-                int count = DrawSites(g, bitmap.Size, sites, transform, tide);
+                int count = DrawSites(g, bitmap.Size, sites, transform, tide, estimated);
                 if (count == 0) { Hide(); return 0; }
                 Desktop.Present(Handle, screen.Location, bitmap);
                 if (!Visible) Show();
@@ -165,8 +167,10 @@ namespace HellwormMap
         private Point start;
         private bool dragging;
         public Rectangle Selection { get; private set; }
-        public CropSelector(Rectangle screen)
+        private readonly string prompt;
+        public CropSelector(Rectangle screen, string instruction = null)
         {
+            prompt = instruction ?? "拖框选取小地图内的地形，略去边框和地名。\n松开鼠标截取  ·  Esc 取消";
             AutoScaleMode = AutoScaleMode.None;
             FormBorderStyle = FormBorderStyle.None; ShowInTaskbar = false; TopMost = true;
             StartPosition = FormStartPosition.Manual; Bounds = screen; BackColor = Color.Black;
@@ -200,7 +204,7 @@ namespace HellwormMap
         protected override void OnPaint(PaintEventArgs e)
         {
             var banner = new Rectangle(12, Height / 2 - 32, Width - 24, 65);
-            TextRenderer.DrawText(e.Graphics, "拖框选取小地图内的地形，略去边框和地名。\n松开鼠标截取  ·  Esc 取消",
+            TextRenderer.DrawText(e.Graphics, prompt,
                 Font, banner, Color.White, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
             if (!Selection.IsEmpty) {
                 using (var fill = new SolidBrush(Color.FromArgb(100, 98, 190, 186)))

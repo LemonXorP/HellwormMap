@@ -17,6 +17,8 @@ namespace HellwormMap
         public readonly List<PointF> Landmarks = new List<PointF>();
         public MapTransform? Preview { get; set; }
         public HelltideMask Tide { get; set; }
+        public PointF? Player { get; set; }
+        public bool HistoricalPlayer { get; set; }
         public string EmptyText = "";
         public event Action<PointF> Picked;
 
@@ -31,7 +33,7 @@ namespace HellwormMap
         public void SetImage(Bitmap image)
         {
             if (picture != null) picture.Dispose();
-            picture = image; zoom = 1; Landmarks.Clear(); Preview = null; Tide = null;
+            picture = image; zoom = 1; Landmarks.Clear(); Preview = null; Tide = null; Player = null;
             center = image == null ? PointF.Empty : new PointF(image.Width / 2f, image.Height / 2f);
             Invalidate();
         }
@@ -117,6 +119,13 @@ namespace HellwormMap
                         g.DrawEllipse(edge, p.X - r, p.Y - r, 2 * r, 2 * r);
                         g.DrawEllipse(amber, p.X - r, p.Y - r, 2 * r, 2 * r);
                     }
+                }
+            }
+            if (Player.HasValue) {
+                var p = ToView(Player.Value);
+                using (var fill = new SolidBrush(HistoricalPlayer ? Color.Silver : Color.Turquoise)) {
+                    g.FillEllipse(Brushes.Black, p.X - 7, p.Y - 7, 14, 14);
+                    g.FillEllipse(fill, p.X - 5, p.Y - 5, 10, 10);
                 }
             }
             g.Restore(state);

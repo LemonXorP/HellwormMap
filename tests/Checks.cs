@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace HellwormMap
 {
-    internal static class Checks
+    internal static partial class Checks
     {
         [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
         [DllImport("user32.dll")] private static extern IntPtr GetActiveWindow();
@@ -400,6 +400,7 @@ namespace HellwormMap
                 CheckLocator(args[0], regions);
                 CheckSelection();
                 CheckWorkflow(args[0], regions);
+                CheckCoordinates(args[0], regions);
                 Console.WriteLine("PASS: seven-region auto-location, ambiguity rejection, Helltide clipping, automatic reacquisition, manual controls and native overlay.");
                 return 0;
             } catch (Exception e) { Console.Error.WriteLine(e); return 1; }

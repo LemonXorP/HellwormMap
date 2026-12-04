@@ -1,0 +1,656 @@
+{
+  "build": "3.3.0.74415",
+  "revision": "8c3caffd62b1b789c91ee6f13048d412c6a7e24a",
+  "reference": "https://helltides.com/",
+  "date": "2026-12-03",
+  "regions": [
+    {
+      "id": "fractured_peaks",
+      "name": "碎峰岭",
+      "size": [
+        1687,
+        1038
+      ],
+      "map": "/images/map/fractured_peaks.png",
+      "landmarks": {
+        "ritual": [
+          [
+            696,
+            447
+          ],
+          [
+            997,
+            490
+          ]
+        ],
+        "mystery": [
+          [
+            897.504143,
+            580
+          ],
+          [
+            450.729276,
+            273.5
+          ],
+          [
+            1009,
+            785
+          ],
+          [
+            383.491559,
+            322.5
+          ]
+        ],
+        "steel": [
+          [
+            393,
+            360
+          ],
+          [
+            751,
+            316
+          ],
+          [
+            813,
+            329
+          ],
+          [
+            893,
+            402
+          ],
+          [
+            1034,
+            465
+          ],
+          [
+            491,
+            540
+          ],
+          [
+            528,
+            618
+          ],
+          [
+            665,
+            590
+          ],
+          [
+            896,
+            741
+          ],
+          [
+            1132,
+            754
+          ],
+          [
+            1305,
+            735
+          ],
+          [
+            1340,
+            818
+          ]
+        ]
+      },
+      "sets": {
+        "Frac_KorDragan (UberSubzone).mrk.json": "1007cd3d89ca2556048342e5feef63550882c266",
+        "Frac_Malnok (UberSubzone).mrk.json": "70c2f9763b9cdd98b74b1df88e88a724c1f05f16",
+        "Frac_Tundra_N (UberSubzone).mrk.json": "ddda14ad3e651355e0c4295e39a0121bc52ae2c0",
+        "Frac_Tundra_S (UberSubzone).mrk.json": "eaa45c3a71fe934282dec7ded51788d4e204baf6"
+      },
+      "mapSha256": "5d29d3d1df7015b0769dc42adb4fbeb9713bce640769f61f6888592ce1bdb95e"
+    },
+    {
+      "id": "hawezar",
+      "name": "哈维泽",
+      "size": [
+        1354,
+        793
+      ],
+      "map": "/images/map/hawezar.png",
+      "landmarks": {
+        "ritual": [
+          [
+            698,
+            474
+          ],
+          [
+            749,
+            119
+          ]
+        ],
+        "mystery": [
+          [
+            455.49,
+            183
+          ],
+          [
+            451.49,
+            726
+          ],
+          [
+            603.631,
+            507.626
+          ],
+          [
+            741.121,
+            48.146
+          ]
+        ],
+        "steel": [
+          [
+            624,
+            95
+          ],
+          [
+            767,
+            104
+          ],
+          [
+            829,
+            140
+          ],
+          [
+            807,
+            208
+          ],
+          [
+            754,
+            295
+          ],
+          [
+            553,
+            309
+          ],
+          [
+            585,
+            411
+          ],
+          [
+            576,
+            477
+          ],
+          [
+            705,
+            523
+          ],
+          [
+            508,
+            582
+          ],
+          [
+            538,
+            703
+          ],
+          [
+            459,
+            713
+          ]
+        ]
+      },
+      "sets": {
+        "Hawe_KeironsPyre (UberSubzone).mrk.json": "61c72701e93a3c1184205ba2f1e39373dae55a15",
+        "Hawe_Verge (UberSubzone).mrk.json": "a2591245915649bdffa291f3794f96fb3779c608",
+        "Hawe_Wetland (UberSubzone).mrk.json": "37553f91722633d5451b58dc159082cd3f5e60bc",
+        "Hawe_WorldBoss (UberSubzone).mrk.json": "d851e1005d16e4538e892fd074dbe4b700f2ffca",
+        "Hawe_ZakFort (UberSubzone).mrk.json": "e146c045a6a67fe61aa0628243c4f858eed76d84"
+      },
+      "mapSha256": "9bdf7238e1661af21064053e20908f7fdf558b6164c7811071eee9eb7f1ad788"
+    },
+    {
+      "id": "scosglen",
+      "name": "索格伦",
+      "size": [
+        1544,
+        878
+      ],
+      "map": "/images/map/scosglen.png",
+      "landmarks": {
+        "ritual": [
+          [
+            879,
+            229
+          ],
+          [
+            588,
+            684
+          ]
+        ],
+        "mystery": [
+          [
+            962.012499,
+            210.25
+          ],
+          [
+            711.248505,
+            797
+          ],
+          [
+            1009.249562,
+            266.5
+          ],
+          [
+            647.995938,
+            655.75
+          ],
+          [
+            694.997096,
+            543.5
+          ],
+          [
+            473.487632,
+            657.5
+          ],
+          [
+            767.498354,
+            424
+          ],
+          [
+            699.003388,
+            256.5
+          ]
+        ],
+        "steel": [
+          [
+            877,
+            197
+          ],
+          [
+            791,
+            254
+          ],
+          [
+            960,
+            251
+          ],
+          [
+            822,
+            315
+          ],
+          [
+            774,
+            396
+          ],
+          [
+            814,
+            416
+          ],
+          [
+            692,
+            618
+          ],
+          [
+            680,
+            665
+          ],
+          [
+            563,
+            673
+          ],
+          [
+            662,
+            796
+          ]
+        ]
+      },
+      "sets": {
+        "Scos_CMP_HopesLight (UberSubzone).mrk.json": "653f29af12b9e6c3447d0357ddf309cdc1f3fd13",
+        "Scos_Coast (UberSubzone).mrk.json": "ab5c48b6860abf2fb9a1a40e87941ea81d5770ec",
+        "Scos_Deep_Forest (UberSubzone).mrk.json": "083d038de3de2e9009a49b84d534b186e4b3f47f",
+        "Scos_ZoneEvent (UberSubzone).mrk.json": "f30b990f7b0a495d72bbce724ef962afb8984812"
+      },
+      "mapSha256": "a6ce13e4aa87dab215762e4b0e0fecb0c5da8d08e503ec1040abaf620a18ada3"
+    },
+    {
+      "id": "dry_steppes",
+      "name": "干燥平原",
+      "size": [
+        1455,
+        850
+      ],
+      "map": "/images/map/dry_steppes.png",
+      "landmarks": {
+        "ritual": [
+          [
+            675,
+            714
+          ],
+          [
+            748,
+            347
+          ]
+        ],
+        "mystery": [
+          [
+            417.989394,
+            650.25
+          ],
+          [
+            832.493522,
+            372.75
+          ],
+          [
+            751.757013,
+            731.25
+          ],
+          [
+            819.004949,
+            204.25
+          ]
+        ],
+        "steel": [
+          [
+            871,
+            104
+          ],
+          [
+            791,
+            174
+          ],
+          [
+            884,
+            218
+          ],
+          [
+            680,
+            246
+          ],
+          [
+            811,
+            364
+          ],
+          [
+            696,
+            401
+          ],
+          [
+            557,
+            480
+          ],
+          [
+            613,
+            514
+          ],
+          [
+            727,
+            510
+          ],
+          [
+            632,
+            583
+          ],
+          [
+            448,
+            652
+          ],
+          [
+            707,
+            702
+          ]
+        ]
+      },
+      "sets": {
+        "Step_Central (UberSubzone).mrk.json": "1e32bf63656bad32b8d0b7ed43f9071e73d0bfb9",
+        "Step_OnyxWatchtower (UberSubzone).mrk.json": "0535f3f5c3f3e2836a7ac89fa8d60a488c0ad6da",
+        "Step_PvP (UberSubzone).mrk.json": "8b309317708be175f836def334b696d0cef4b1ce",
+        "Step_South (UberSubzone).mrk.json": "86843c631bf12ee2baea2ee094a4a3f89030c686",
+        "Step_TempleOfRot (UberSubzone).mrk.json": "f0a5bc3ee474bf29b1da264be30afb9de0d037d5"
+      },
+      "mapSha256": "5bce37c9b12bca673b33a488bbffbc758e779cfde1735fca18c326cb77118360"
+    },
+    {
+      "id": "kehjistan",
+      "name": "凯基斯坦",
+      "size": [
+        1474,
+        1017
+      ],
+      "map": "/images/map/kehjistan.png",
+      "landmarks": {
+        "ritual": [
+          [
+            500,
+            761
+          ],
+          [
+            355,
+            491
+          ],
+          [
+            504,
+            367
+          ]
+        ],
+        "mystery": [
+          [
+            582.744,
+            959.5
+          ],
+          [
+            423.465,
+            296.25
+          ],
+          [
+            578.243,
+            368
+          ],
+          [
+            343.238,
+            924.25
+          ],
+          [
+            432.244,
+            570.75
+          ],
+          [
+            608.039063,
+            390
+          ],
+          [
+            434.514225,
+            386.75
+          ]
+        ],
+        "steel": [
+          [
+            644,
+            309
+          ],
+          [
+            509,
+            352
+          ],
+          [
+            614,
+            362
+          ],
+          [
+            733,
+            440
+          ],
+          [
+            820,
+            399
+          ],
+          [
+            881,
+            379
+          ],
+          [
+            406,
+            431
+          ],
+          [
+            343,
+            494
+          ],
+          [
+            336,
+            535
+          ],
+          [
+            498,
+            571
+          ],
+          [
+            342,
+            603
+          ],
+          [
+            445,
+            646
+          ],
+          [
+            377,
+            732
+          ],
+          [
+            586,
+            727
+          ],
+          [
+            456,
+            795
+          ],
+          [
+            524,
+            779
+          ],
+          [
+            614,
+            899
+          ],
+          [
+            385,
+            971
+          ]
+        ]
+      },
+      "sets": {
+        "Kehj_HighDesert (UberSubzone).mrk.json": "c41375e65432a0c87a155db1900cb12a6e521cff",
+        "Kehj_LowDesert (UberSubzone).mrk.json": "d356bf57c7484dbe75b16e219fdfbe474a4533d2",
+        "Kehj_Oasis (UberSubzone).mrk.json": "4dd499b28203eef974bb271307fc47c535b3e82a",
+        "Kehj_PvP (UberSubzone).mrk.json": "682782e3e359349c22ab83e1aa499ca1998db387",
+        "Kehj_ZoneEvent (UberSubzone).mrk.json": "7f516c4e0bc53f179bb35a5a0df7431081758506"
+      },
+      "mapSha256": "91dcb45f20b244065e6e5563b340e5a6027a0773be937325afeb0328afd43251"
+    },
+    {
+      "id": "nahantu",
+      "name": "纳罕涂",
+      "size": [
+        1299,
+        866
+      ],
+      "map": "/images/map/nahantu.png",
+      "landmarks": {
+        "ritual": [
+          [
+            392,
+            559
+          ],
+          [
+            633,
+            404
+          ]
+        ],
+        "mystery": [
+          [
+            240,
+            696
+          ],
+          [
+            295,
+            379
+          ],
+          [
+            460,
+            441
+          ],
+          [
+            579,
+            263
+          ],
+          [
+            738,
+            442
+          ],
+          [
+            1033,
+            150
+          ]
+        ],
+        "steel": []
+      },
+      "sets": {
+        "Naha_CMP_Chakhir (UberSubzone).mrk.json": "9114d01844a20e4b45fcd084e70dee235e475847",
+        "Naha_LingeringHatred (UberSubZone).mrk.json": "e38cf2bc4e79e202304cb51b4240d2f68154147f",
+        "Naha_SevenStones (UberSubzone).mrk.json": "1a1eb7fb46895b93c8fc078bfe5288167f531aa2"
+      },
+      "mapSha256": "64c851f0eeb2bc581cbb37d5ffbba041e6b9f565a441da1a9701633b7f5e9ee0"
+    },
+    {
+      "id": "skovos",
+      "name": "斯科沃斯",
+      "size": [
+        1786,
+        1110
+      ],
+      "map": "/images/map/skovos.png",
+      "landmarks": {
+        "ritual": [
+          [
+            547,
+            418
+          ],
+          [
+            1251,
+            955
+          ]
+        ],
+        "mystery": [
+          [
+            557,
+            304
+          ],
+          [
+            514,
+            382
+          ],
+          [
+            559,
+            510
+          ],
+          [
+            357,
+            625
+          ],
+          [
+            486,
+            532
+          ],
+          [
+            1187,
+            755
+          ],
+          [
+            1209,
+            962
+          ],
+          [
+            1435,
+            747
+          ]
+        ],
+        "steel": []
+      },
+      "sets": {
+        "Skov_CMP_CosmicArchives (UberSubzone).mrk.json": "a7e667a425f0e99ce923df6c11b710927b5070bb",
+        "Skov_Celestia (Ubersubzone).mrk.json": "e8e11ea45519c0b7dddd902567bbce141a74667f",
+        "Skov_Skartara (UberSubzone).mrk.json": "a8210706cafdaf08846b6199e900354e3422333b",
+        "Skov_WorldBoss (UberSubzone).mrk.json": "618e29cb2898a61a3a0d87a8b08ce6b30dc0c9bb"
+      },
+      "mapSha256": "b67e940255cd08dfc1edada8fc491fd12b58a9a71a1ce23b6e2bd43cd6e7f900"
+    }
+  ]
+}

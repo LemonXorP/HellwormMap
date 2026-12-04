@@ -354,6 +354,7 @@ namespace HellwormMap
             AtlasMatch match; TerrainTracker aligned;
             if (!automatic.TryLocate(frame, size, now, out match, out aligned, out shift)) return false;
             calibration = match.Transform; liveRegion = match.Region; tracker = aligned;
+            if (region != liveRegion) regionList.SelectedItem = liveRegion;
             nextAnchor = now.AddSeconds(20); return true;
         }
         internal void BeginAutomatic(IntPtr hwnd)

@@ -91,10 +91,53 @@ namespace HellwormMap
             }
             if (Array.IndexOf(cells, (byte)1) < 0) return;
             int gap = Math.Max(2, Math.Min(width, height) / 14);
-            cells = Morph(Morph(cells, gap, true), gap, false);
-            Any = Array.IndexOf(cells, (byte)1) >= 0;
+            var observed = cells;
+            cells = Morph(Morph(observed, gap, true), gap, false);
+            FillWideRoads(observed);
+            Any = true;
         }
 
+        private void FillWideRoads(byte[] observed)
+        {
+            // A pale junction can interrupt the tint even when both roadsides
+            // are visible. Fill only inside the convex hull of nearby observed
+            // tint. A single tinted side at a zone or crop boundary cannot fill it.
+            int reach = (int)Math.Ceiling(Math.Min(width, height) * .25);
+            var left = new int[height];
+            var right = new int[height];
+            for (int x = 0; x < width; x++) {
+                int first = Math.Max(0, x - reach), last = Math.Min(width - 1, x + reach);
+                for (int row = 0; row < height; row++) {
+                    left[row] = width; right[row] = -1;
+                    for (int col = first; col <= last; col++) {
+                        if (observed[row * width + col] == 0) continue;
+                        left[row] = Math.Min(left[row], col); right[row] = col;
+                    }
+                }
+                for (int y = 0; y < height; y++) {
+                    if (cells[y * width + x] != 0) continue;
+                    double upperLeft, upperRight, lowerLeft, lowerRight;
+                    Slopes(left, right, x, y, Math.Max(0, y - reach), y - 1, out upperLeft, out upperRight);
+                    Slopes(left, right, x, y, y + 1, Math.Min(height - 1, y + reach), out lowerLeft, out lowerRight);
+                    if (Double.IsNegativeInfinity(upperRight) || Double.IsNegativeInfinity(lowerRight)) continue;
+                    // A segment linking an upper and a lower sample crosses this
+                    // row to the left/right according to the sign of their slope sum.
+                    if ((left[y] < x || upperLeft + lowerLeft < 0) &&
+                        (right[y] > x || upperRight + lowerRight > 0)) cells[y * width + x] = 1;
+                }
+            }
+        }
+        private static void Slopes(int[] left, int[] right, int x, int y, int first, int last,
+                                   out double minimum, out double maximum)
+        {
+            minimum = Double.PositiveInfinity; maximum = Double.NegativeInfinity;
+            for (int row = first; row <= last; row++) {
+                if (right[row] < 0) continue;
+                double distance = Math.Abs(row - y);
+                minimum = Math.Min(minimum, (left[row] - x) / distance);
+                maximum = Math.Max(maximum, (right[row] - x) / distance);
+            }
+        }
         private static void Enqueue(int i, byte[] seeds, int[] queue, ref int tail)
         {
             if (seeds[i] != 1) return;

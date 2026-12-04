@@ -204,6 +204,58 @@ namespace HellwormMap
                 Check(!new MapFrame(frame).Tide.Any, "Enemy pips activated an ordinary minimap");
             }
         }
+        private static void CheckBroadRoad()
+        {
+            var size = new Size(402, 286);
+            var candidate = new PointF(316, 251);
+            var outside = new PointF(383, 250);
+            using (var frame = new Bitmap(size.Width, size.Height))
+            using (var g = Graphics.FromImage(frame))
+            using (var road = new Pen(Color.FromArgb(161, 142, 120), 70))
+            using (var red = new SolidBrush(Color.FromArgb(100, 28, 19))) {
+                g.Clear(Color.FromArgb(125, 105, 83));
+                g.FillRectangle(red, 0, 0, 372, size.Height);
+                // A pale road opens into a junction beside the bottom of the minimap.
+                g.DrawLine(road, 246, 93, 332, 302);
+                g.DrawLine(road, 291, 208, 379, 191);
+                var tide = new MapFrame(frame).Tide;
+                var identity = MapTransform.FromCenter(201, 143, 402, size);
+                using (var overlay = new Bitmap(size.Width, size.Height))
+                using (var graphics = Graphics.FromImage(overlay)) {
+                    Check(Overlay.DrawSites(graphics, size, new[] { candidate, outside }, identity, tide) == 1 &&
+                        overlay.GetPixel((int)candidate.X, (int)candidate.Y).A > 0,
+                        "Wide pale road suppressed the in-zone ambush");
+                    Check(!tide.Contains(outside, size), "Road fill leaked across the Helltide boundary");
+                }
+            }
+        }
+        private static void CheckCroppedRoad()
+        {
+            var size = new Size(320, 244);
+            using (var terrain = new Bitmap(size.Width + 16, size.Height + 12))
+            using (var g = Graphics.FromImage(terrain))
+            using (var red = new SolidBrush(Color.FromArgb(100, 28, 19))) {
+                g.Clear(Color.FromArgb(161, 142, 120));
+                g.ScaleTransform(4, 4);
+                // Only the tips of two slanted roadsides and a patch to the
+                // northwest are visible around the candidate near the crop edge.
+                g.FillPolygon(red, new[] { new Point(72, 34), new Point(84, 34),
+                    new Point(84, 50), new Point(78, 50), new Point(77, 44) });
+                g.FillPolygon(red, new[] { new Point(35, 50), new Point(48, 50),
+                    new Point(61, 59), new Point(62, 65), new Point(35, 65) });
+                g.FillRectangle(red, 54, 45, 7, 6);
+                for (int step = 0; step <= 12; step++) {
+                    var view = new Rectangle(step, step / 3, size.Width, size.Height);
+                    using (var frame = terrain.Clone(view, PixelFormat.Format32bppRgb)) {
+                        var tide = new MapFrame(frame).Tide;
+                        Check(tide.Contains(new PointF(266 - view.X, 226 - view.Y), size),
+                            "Panning near the crop edge lost the wide-road candidate at step " + step);
+                        Check(!tide.Contains(new PointF(298 - view.X, 234 - view.Y), size),
+                            "Panning extended the tint past the visible roadsides");
+                    }
+                }
+            }
+        }
         private static void CheckLocator(string folder, AtlasRegion[] regions)
         {
             var locator = new AtlasLocator(folder, regions);
@@ -352,6 +404,9 @@ namespace HellwormMap
                             AwaitLive(form, moved, target);
                             Check(controls.OfType<Label>().Any(l => l.Text.StartsWith(regions[2].Name + " ·")),
                                 "New active region was not reacquired");
+                            var selected = (AtlasRegion)choice.SelectedItem;
+                            Check(selected.Id == regions[2].Id && atlas.Sites == selected.Sites,
+                                "Region selector and atlas stayed on the previous region");
                         }
                     }
                 }
@@ -397,6 +452,8 @@ namespace HellwormMap
                 }
                 CheckOverlay(CheckProjection());
                 CheckBoundary();
+                CheckBroadRoad();
+                CheckCroppedRoad();
                 CheckLocator(args[0], regions);
                 CheckSelection();
                 CheckWorkflow(args[0], regions);
